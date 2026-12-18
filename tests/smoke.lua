@@ -1,0 +1,57 @@
+local function hl(name)
+  return vim.api.nvim_get_hl(0, { name = name, link = false })
+end
+
+local function hex(n)
+  return n and string.format("#%06x", n) or nil
+end
+
+local function check(cond, msg)
+  if not cond then
+    error("FAIL: " .. msg)
+  end
+end
+
+local function load(opts)
+  vim.opt.background = opts.mode or "dark"
+  require("gruvbox_material").setup(opts)
+  vim.cmd.colorscheme("gruvbox-material")
+end
+
+-- Default: dark / medium / material
+load({})
+check(vim.g.colors_name == "gruvbox-material", "colors_name")
+check(hex(hl("Normal").fg) == "#d4be98" and hex(hl("Normal").bg) == "#282828", "Normal")
+check(hex(hl("Keyword").fg) == "#ea6962", "Keyword red")
+check(hex(hl("Function").fg) == "#a9b665", "Function green")
+check(hex(hl("@string").fg) == "#89b482", "@string aqua via TSString")
+check(hex(hl("@variable.member").fg) == "#7daea3", "@variable.member blue")
+check(hex(hl("CursorLine").bg) == "#32302f", "CursorLine bg1")
+check(vim.g.terminal_color_1 == "#ea6962", "terminal red")
+
+-- Contrast and palette variants
+load({ background = "hard" })
+check(hex(hl("Normal").bg) == "#1d2021", "hard bg0")
+load({ background = "soft", foreground = "original" })
+check(hex(hl("Normal").bg) == "#32302f" and hex(hl("Keyword").fg) == "#fb4934", "soft/original")
+
+-- Light mode
+load({ mode = "light" })
+check(hex(hl("Normal").bg) == "#fbf1c7", "light medium bg0")
+
+-- Transparent and statusline styles
+load({ transparent_background = 2, statusline_style = "mix" })
+check(hl("Normal").bg == nil, "transparent Normal")
+check(hl("StatusLine").bg == nil, "full transparent StatusLine")
+
+-- Overrides run last, palette overrides apply
+load({ palette = { red = "#ff0000" }, highlights = { Comment = { fg = "#123456" } } })
+check(hex(hl("Keyword").fg) == "#ff0000", "palette override")
+check(hex(hl("Comment").fg) == "#123456", "highlights override")
+
+-- Every plugin module loads and lualine theme resolves
+load({})
+local theme = require("lualine.themes.gruvbox-material")
+check(theme.normal.a.bg == "#a89984", "lualine normal")
+
+print("gruvbox-material.nvim smoke tests passed")

@@ -1,4 +1,4 @@
-# gruvbox-material.nvim
+# gruvbox-material.lua
 
 A 1:1 Lua port of [sainnhe/gruvbox-material](https://github.com/sainnhe/gruvbox-material),
 organised with the file layout of [harunnoir/limei.nvim](https://github.com/harunnoir/limei.nvim).
@@ -17,7 +17,7 @@ statusline, float, and diagnostic options).
 
 ```lua
 {
-  dir = "/path/to/gruvbox-material.nvim", -- or your own repo
+  dir = "/path/to/gruvbox-material.lua", -- or your own repo
   lazy = false,
   priority = 1000,
   config = function()
